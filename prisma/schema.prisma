@@ -79,6 +79,7 @@ model MovieSession {
 
 model MovieRoom {
   id String @id @default(uuid())
+  number Int @default(autoincrement())
   capacity Int
   seats Seat[]
   sessions MovieSession[]
