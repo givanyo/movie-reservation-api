@@ -9,6 +9,8 @@ import { isAdmin } from './middlewares/isAdmin';
 import { CreateGenreController } from './controllers/genre/CreateGenreController';
 import { createMovieSchema } from './schemas/movieSchema';
 import { CreateMovieController } from './controllers/movie/CreateMovieController';
+import { createRoomSchema } from './schemas/roomSchema';
+import { CreateRoomController } from './controllers/room/CreateRoomController';
 
 const router = Router();
 
@@ -16,4 +18,5 @@ router.post('/users', validateSchema(userSchema), new CreateUserController().han
 router.post('/session', validateSchema(userSchema), new AuthUserController().handle)
 router.post('/genres', isAuthenticated, isAdmin, validateSchema(createGenreSchema), new CreateGenreController().handle)
 router.post('/movies', isAuthenticated, isAdmin, validateSchema(createMovieSchema), new CreateMovieController().handle)
+router.post('/rooms', isAuthenticated, isAdmin, validateSchema(createRoomSchema), new CreateRoomController().handle)
 export { router }
