@@ -70,8 +70,8 @@ model MovieSession {
   movie Movie @relation(fields: [movieId], references: [id], onDelete: Restrict)
   room MovieRoom @relation(fields: [roomId], references: [id], onDelete: Restrict )
   sessionSeats SessionSeat[]
-  startsAt DateTime
-  endsAt DateTime
+  startsAt DateTime @db.Timestamptz(3)
+  endsAt DateTime @db.Timestamptz(3)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@map("movie_sessions")
