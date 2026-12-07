@@ -74,6 +74,7 @@ model MovieSession {
   endsAt DateTime @db.Timestamptz(3)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  finished Boolean @default(false)
   @@map("movie_sessions")
 }
 
