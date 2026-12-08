@@ -11,6 +11,8 @@ import { createMovieSchema } from './schemas/movieSchema';
 import { CreateMovieController } from './controllers/movie/CreateMovieController';
 import { createRoomSchema } from './schemas/roomSchema';
 import { CreateRoomController } from './controllers/room/CreateRoomController';
+import { createSessionSchema } from './schemas/sessionSchema';
+import { ScheduleSessionController } from './controllers/session/ScheduleSessionController';
 
 const router = Router();
 
@@ -19,4 +21,5 @@ router.post('/session', validateSchema(userSchema), new AuthUserController().han
 router.post('/genres', isAuthenticated, isAdmin, validateSchema(createGenreSchema), new CreateGenreController().handle)
 router.post('/movies', isAuthenticated, isAdmin, validateSchema(createMovieSchema), new CreateMovieController().handle)
 router.post('/rooms', isAuthenticated, isAdmin, validateSchema(createRoomSchema), new CreateRoomController().handle)
+router.post('/movie-sessions', isAuthenticated, isAdmin, validateSchema(createSessionSchema), new ScheduleSessionController().handle)
 export { router }
