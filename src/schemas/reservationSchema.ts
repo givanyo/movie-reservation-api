@@ -9,3 +9,11 @@ export const createReservationSchema = z.object({
     }),
   }),
 });
+
+export const confirmReservationSchema = z.object({
+  body: z.object({
+    reservationId: z.string({
+      error: "É obrigatório fornecer o ID da reserva"
+    })
+  })
+})

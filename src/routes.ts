@@ -13,8 +13,9 @@ import { createRoomSchema } from './schemas/roomSchema';
 import { CreateRoomController } from './controllers/room/CreateRoomController';
 import { createSessionSchema } from './schemas/sessionSchema';
 import { ScheduleSessionController } from './controllers/session/ScheduleSessionController';
-import { createReservationSchema } from './schemas/reservationSchema';
+import { confirmReservationSchema, createReservationSchema } from './schemas/reservationSchema';
 import { CreateReservationController } from './controllers/reservation/CreateReservationController';
+import { ConfirmReservationController } from './controllers/reservation/ConfirmReservationController';
 
 const router = Router();
 
@@ -25,4 +26,5 @@ router.post('/movies', isAuthenticated, isAdmin, validateSchema(createMovieSchem
 router.post('/rooms', isAuthenticated, isAdmin, validateSchema(createRoomSchema), new CreateRoomController().handle)
 router.post('/movie-sessions', isAuthenticated, isAdmin, validateSchema(createSessionSchema), new ScheduleSessionController().handle)
 router.post('/reservations', isAuthenticated, validateSchema(createReservationSchema), new CreateReservationController().handle )
+router.patch('/reservations', isAuthenticated, validateSchema(confirmReservationSchema), new ConfirmReservationController().handle)
 export { router }
