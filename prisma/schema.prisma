@@ -58,6 +58,7 @@ model Movie {
   durationMinutes Int
   posterPath String
   sessions MovieSession[]
+  disabled Boolean @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@map("movies")
