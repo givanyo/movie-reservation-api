@@ -16,11 +16,13 @@ import { ScheduleSessionController } from './controllers/session/ScheduleSession
 import { confirmReservationSchema, createReservationSchema } from './schemas/reservationSchema';
 import { CreateReservationController } from './controllers/reservation/CreateReservationController';
 import { ConfirmReservationController } from './controllers/reservation/ConfirmReservationController';
+import { ListGenreController } from './controllers/genre/ListGenreController';
 
 const router = Router();
 
 router.post('/users', validateSchema(userSchema), new CreateUserController().handle)
 router.post('/session', validateSchema(userSchema), new AuthUserController().handle)
+router.get('/genres', isAuthenticated, new ListGenreController().handle)
 router.post('/genres', isAuthenticated, isAdmin, validateSchema(createGenreSchema), new CreateGenreController().handle)
 router.post('/movies', isAuthenticated, isAdmin, validateSchema(createMovieSchema), new CreateMovieController().handle)
 router.post('/rooms', isAuthenticated, isAdmin, validateSchema(createRoomSchema), new CreateRoomController().handle)
