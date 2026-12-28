@@ -20,3 +20,9 @@ export const createMovieSchema = z.object({
     genreId: z.string({ error: "É obrigatório fornecer o gênero do filme" }),
   }),
 });
+
+export const listMovieSchema = z.object({
+  query: z.object({
+    disabled: z.enum(["true", "false"], { error: "O valor de disabled deve ser true ou false"}).optional()
+  })
+})

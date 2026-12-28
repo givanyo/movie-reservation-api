@@ -7,7 +7,7 @@ import { createGenreSchema } from './schemas/genreSchema';
 import { isAuthenticated } from './middlewares/isAuthenticated';
 import { isAdmin } from './middlewares/isAdmin';
 import { CreateGenreController } from './controllers/genre/CreateGenreController';
-import { createMovieSchema } from './schemas/movieSchema';
+import { createMovieSchema, listMovieSchema } from './schemas/movieSchema';
 import { CreateMovieController } from './controllers/movie/CreateMovieController';
 import { createRoomSchema } from './schemas/roomSchema';
 import { CreateRoomController } from './controllers/room/CreateRoomController';
@@ -17,6 +17,7 @@ import { confirmReservationSchema, createReservationSchema } from './schemas/res
 import { CreateReservationController } from './controllers/reservation/CreateReservationController';
 import { ConfirmReservationController } from './controllers/reservation/ConfirmReservationController';
 import { ListGenreController } from './controllers/genre/ListGenreController';
+import { ListMovieController } from './controllers/movie/ListMovieController';
 
 const router = Router();
 
@@ -24,6 +25,7 @@ router.post('/users', validateSchema(userSchema), new CreateUserController().han
 router.post('/session', validateSchema(userSchema), new AuthUserController().handle)
 router.get('/genres', isAuthenticated, new ListGenreController().handle)
 router.post('/genres', isAuthenticated, isAdmin, validateSchema(createGenreSchema), new CreateGenreController().handle)
+router.get('/movies', isAuthenticated, validateSchema(listMovieSchema), new ListMovieController().handle)
 router.post('/movies', isAuthenticated, isAdmin, validateSchema(createMovieSchema), new CreateMovieController().handle)
 router.post('/rooms', isAuthenticated, isAdmin, validateSchema(createRoomSchema), new CreateRoomController().handle)
 router.post('/movie-sessions', isAuthenticated, isAdmin, validateSchema(createSessionSchema), new ScheduleSessionController().handle)
